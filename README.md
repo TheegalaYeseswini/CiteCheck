@@ -1,66 +1,99 @@
 # CiteCheck
 
-**Evidence-grounded question answering for research papers.** CiteCheck retrieves passages from a paper, generates an answer with paragraph citations, and checks whether the cited evidence supports the answer.
+**Evidence-grounded question answering for research papers**
 
-## Research objective
+**Live demo:** [Open CiteCheck](https://citecheck-nwjp.onrender.com) · **Source code:** [TheegalaYeseswini/CiteCheck](https://github.com/TheegalaYeseswini/CiteCheck)
 
-This project studies how retrieval and evidence checks affect the reliability of question answering over scientific papers. The prototype uses QASPER, a dataset of questions and annotated evidence from NLP research papers. It combines lexical retrieval (BM25) and semantic retrieval (BGE), generates with Qwen3-8B, and applies citation-integrity and evidence-support checks.
+CiteCheck lets a user upload a research-paper PDF, ask a question, and review an answer alongside the passages used to support it. It is an academic prototype for inspecting evidence, not a substitute for reading the source paper.
 
-## System overview
+> **Deployment note:** The Render website uses BM25 retrieval to fit the free web-service memory limit. Qwen answer generation runs on the project owner's PC through a protected tunnel, so generated answers may be unavailable when that PC or tunnel is offline. Do not upload confidential or unpublished papers to this prototype.
 
-1. Extract PDF text and page locations for an uploaded paper.
-2. Rank passages with BM25 and BGE embeddings; combine rankings with reciprocal rank fusion (RRF).
-3. Ask Qwen3-8B to return concise claims citing retrieved passage IDs.
-4. Reject citations that were not present in the retrieved context.
-5. Ask the model to check whether each cited passage supports its claim; show the evidence passages with the answer.
+## How it works
 
-The browser app is in `apps/web/`. Its local launcher uses the RTX 4060, BGE embeddings, and the Qwen GGUF model. The Render free service uses BM25 passage ranking to keep memory use within the free instance limit; Qwen inference still runs on your PC through the protected tunnel.
+```mermaid
+flowchart LR
+    A[Research paper PDF] --> B[Extract text and page locations]
+    B --> C[Retrieve passages: BM25 and BGE]
+    C --> D[Combine rankings with RRF]
+    D --> E[Qwen generates claims with passage IDs]
+    E --> F[Check citation IDs and screen evidence support]
+    F --> G[Answer with passages for review]
+```
 
-## Evaluation snapshot
+1. Extract selectable text and page locations from the uploaded PDF.
+2. Rank paper passages with lexical BM25 and semantic BGE retrieval; combine the rankings with reciprocal rank fusion (RRF).
+3. Ask Qwen3-8B to produce concise claims with passage IDs from the retrieved context.
+4. Reject citation IDs that were not retrieved and ask the model to screen whether each cited passage supports its claim.
+5. Show the answer and source passages so the reader can check them.
 
-| Evaluation | Sample | Result |
-| --- | --- | --- |
-| Development retrieval, BM25 + BGE RRF-20 | 888 mapped questions | Recall@10 0.7011; MRR 0.4629; nDCG@10 0.4725 |
-| Full QASPER test retrieval, BM25 + BGE RRF-20 | 1,309 mapped questions | Recall@10 0.6978; MRR 0.5059; nDCG@10 0.4967 |
-| Test-sample generated citations | 8 questions | 6 of 15 citations matched an exact gold paragraph (40.0%) |
+The web app is in `apps/web/`; retrieval and generation components are in `src/citecheck/`. Uploads are held temporarily in process memory and are not added to the project dataset. The app accepts text-based PDFs up to 30 MB. Scanned image PDFs need OCR, which is not included.
 
-RRF-20 produced the highest Recall@10 among the compared test settings; BGE alone had slightly higher MRR and nDCG. The generated-citation result comes from eight questions and is not a full test-set generation estimate. Exact paragraph matching can miss QASPER evidence that refers to tables or headings. The generator and evidence judge use the same model, so the judge is a screening layer rather than independent proof.
+## Evaluation
 
-Detailed reports are in `reports/`. The full development and test retrieval comparisons are `reports/week-05-dev-retrieval.json` and `reports/week-05-full-test-retrieval.json`.
+The retrieval comparison below is from the held-out QASPER test split. Search is performed within each question's known paper, using 1,309 questions with mapped evidence.
+
+| Retrieval method | Recall@10 | MRR | nDCG@10 |
+| --- | ---: | ---: | ---: |
+| BM25 | 0.6020 | 0.4122 | 0.4073 |
+| BGE dense | 0.6806 | **0.5174** | **0.4976** |
+| BM25 + BGE RRF-20 | **0.6978** | 0.5059 | 0.4967 |
+
+RRF-20 has the highest Recall@10 in this comparison; BGE alone has slightly higher MRR and nDCG@10. These figures measure retrieval within the correct paper, not finding the correct paper in a full collection.
+
+A separate generation diagnostic used eight seeded QASPER test questions. Six of 15 generated citations exactly matched a gold paragraph (40%). This is a small diagnostic sample, not a full test-set estimate. Exact paragraph matching can miss evidence annotated as a table or heading. The generator and evidence judge use the same model, so the judge is a screening layer rather than independent proof.
+
+The tracked result files are in [`reports/`](reports/), including [full test retrieval](reports/week-05-full-test-retrieval.json) and [sampled generation results](reports/week-05-final-evaluation.json).
 
 ## Run locally
 
-Requirements: Windows, Python 3.10+, the pinned BGE model cache, the Qwen3-8B Q4_K_M GGUF file, and the llama.cpp CUDA build. Local data and model files are kept under ignored `data/`.
+### Requirements
 
-Install the web dependencies and start the app:
+- Windows and Python 3.10 or later
+- The Qwen3-8B Q4_K_M GGUF model and a compatible llama.cpp `llama-server` build
+- An NVIDIA GPU is recommended for practical local inference; CPU inference may be slower
+
+The model and local runtime are large and are not stored in Git. Download the official [Qwen3-8B-GGUF model](https://huggingface.co/Qwen/Qwen3-8B-GGUF) and choose `Q4_K_M`. Install a compatible Windows build from [llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases). Place the files at:
+
+- `data/models/Qwen3-8B-Q4_K_M.gguf`
+- `tools/llama-cpp/bin/llama-server.exe`
+
+Then install web dependencies and launch CiteCheck from the repository root:
 
 ```powershell
+py -3.10 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements-web.txt
 .\apps\web\run_local.ps1
 ```
 
-Open `http://127.0.0.1:8000`, upload a text-based PDF (up to 30 MB), and ask a question. Scanned PDFs without selectable text need OCR, which is not included.
+Open `http://127.0.0.1:8000`. The launcher starts llama.cpp and the web app; keep its PowerShell window open while using the app.
 
-To reproduce the full retrieval evaluation:
+To enable local BGE hybrid retrieval, install the pinned embedding dependency from `requirements-gpu.txt` and make the BGE model snapshot available in the local cache path configured by `apps/web/run_local.ps1`. The default Render deployment uses BM25 only.
+
+## Reproduce retrieval evaluation
+
+The evaluation scripts expect the QASPER files under the ignored local `data/` directory. See the official [QASPER dataset](https://huggingface.co/datasets/allenai/qasper) for access and terms.
 
 ```powershell
 .venv\Scripts\python.exe scripts\evaluate_retrieval_split.py --split dev
 .venv\Scripts\python.exe scripts\evaluate_retrieval_split.py --split test --output reports\week-05-full-test-retrieval.json
 ```
 
-## Deployment status
-
-`render.yaml` and `apps/web/Dockerfile` prepare the web service for Render. Render does not run the local Qwen model in this setup. For the selected setup, Render serves the website and your PC serves Qwen through a Cloudflare Tunnel. Follow the local-only [Render deployment notes](local-guides/render-deployment.md); `scripts/run_render_inference.ps1` starts the protected model endpoint. The quick tunnel requires your PC to remain on and its URL can change. Add authentication and request throttling before inviting broad public use. The current paper store is in memory and the service runs one worker.
-
 ## Repository layout
 
-- `apps/web/` — browser application, API, Dockerfile, local launcher
-- `src/citecheck/` — retrieval, generation, citation, and verification components
-- `scripts/` — reproducible evaluation and inspection entry points
-- `reports/` — tracked aggregate experiment results
-- `configs/` — experiment settings
-- `tests/` — focused project checks
-- `data/` — local datasets, model files, and caches; ignored by Git
-- `local-guides/` — personal weekly and setup guides; ignored by Git
+| Path | Contents |
+| --- | --- |
+| `apps/web/` | Browser interface, FastAPI service, and local launcher |
+| `src/citecheck/` | PDF, retrieval, generation, and verification components |
+| `scripts/` | Evaluation and inspection entry points |
+| `configs/` | Experiment settings |
+| `reports/` | Tracked aggregate evaluation results |
+| `tests/` | Project checks |
+| `data/` | Local datasets, models, and caches; ignored by Git |
+| `local-guides/` | Personal notes and submission drafts; ignored by Git |
 
-Public model and data references: [QASPER](https://huggingface.co/datasets/allenai/qasper), [BGE small English](https://huggingface.co/BAAI/bge-small-en-v1.5), [Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B), and [llama.cpp](https://github.com/ggml-org/llama.cpp).
+## Data and model references
+
+- [QASPER](https://huggingface.co/datasets/allenai/qasper)
+- [BGE small English v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5)
+- [Qwen3-8B-GGUF](https://huggingface.co/Qwen/Qwen3-8B-GGUF)
+- [llama.cpp](https://github.com/ggml-org/llama.cpp)
