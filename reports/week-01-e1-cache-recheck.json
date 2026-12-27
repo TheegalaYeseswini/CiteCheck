@@ -1,0 +1,38 @@
+{
+  "experiment": "E1: BM25 vs BGE dense vs reciprocal rank fusion",
+  "model": "BAAI/bge-small-en-v1.5",
+  "model_revision": "21761068410549f68530088eff9e528c8ef0d0b3",
+  "device": "cpu",
+  "seed": 2026,
+  "train_papers": 20,
+  "validation_papers": 50,
+  "corpus_paragraphs": 3231,
+  "questions": 170,
+  "k": 10,
+  "rrf_constant": 60,
+  "embedding_cache_hit": true,
+  "model_load_seconds": 1.246,
+  "embedding_seconds": null,
+  "texts_per_second": null,
+  "metrics": {
+    "bm25": {
+      "recall@10": 0.2881690746474028,
+      "mrr": 0.19190824276209986,
+      "ndcg@10": 0.1838396177032774,
+      "questions": 170
+    },
+    "dense_bge": {
+      "recall@10": 0.2647610447687847,
+      "mrr": 0.20158803513692422,
+      "ndcg@10": 0.1837451354921033,
+      "questions": 170
+    },
+    "rrf_bm25_dense": {
+      "recall@10": 0.3307834537323702,
+      "mrr": 0.2355086483917185,
+      "ndcg@10": 0.22539317321406052,
+      "questions": 170
+    }
+  },
+  "notes": "Validation only. QASPER test split was not loaded or evaluated. MRR uses the first relevant item in the top 100 candidates."
+}

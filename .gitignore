@@ -1,0 +1,24 @@
+# Local environments and secrets
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Local datasets, model weights, and generated caches
+/data/
+
+# Personal learning notes and weekly guides (keep local; do not publish)
+/local-guides/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local llama.cpp binaries (large, platform-specific downloads)
+/tools/llama-cpp/
+/tools/cloudflared.exe

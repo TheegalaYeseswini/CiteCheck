@@ -1,0 +1,17 @@
+{
+  "experiment": "BM25 baseline; validation only",
+  "seed": 2026,
+  "train_papers": 20,
+  "validation_papers": 50,
+  "corpus_paragraphs": 3231,
+  "validation_answerable_questions": 181,
+  "validation_questions_with_mapped_evidence": 170,
+  "evidence_mapping_coverage": 0.9392265193370166,
+  "metrics": {
+    "recall@10": 0.2881690746474028,
+    "mrr": 0.19190824276209986,
+    "ndcg@10": 0.1838396177032774,
+    "questions": 170
+  },
+  "notes": "The test split was not loaded or evaluated. This is the BM25-only reference run; compare it with the matched E1 report for dense and RRF results."
+}

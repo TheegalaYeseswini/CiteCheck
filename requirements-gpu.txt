@@ -1,0 +1,5 @@
+# Local RTX 4060 / Python 3.10 CUDA 13.0 environment
+transformers==5.20.2
+accelerate==1.15.0
+bitsandbytes==0.51.0
+

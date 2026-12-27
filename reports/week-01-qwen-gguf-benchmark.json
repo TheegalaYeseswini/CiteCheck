@@ -1,0 +1,14 @@
+{
+  "experiment": "Qwen3-8B local GGUF Q4_K_M generation throughput",
+  "model": "Qwen/Qwen3-8B-GGUF",
+  "model_file": "Qwen3-8B-Q4_K_M.gguf",
+  "model_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+  "runtime": "llama.cpp b13681, CUDA 12.4 build",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "quantization": "GGUF Q4_K_M",
+  "gpu_layers_requested": 99,
+  "requested_new_tokens": 128,
+  "generation_tokens_per_second": 47.0,
+  "load_time_seconds": null,
+  "notes": "Single local CLI run; throughput is llama.cpp's generation rate for this prompt and runtime. Model load time was not captured. GPU layer offload was requested; this run did not capture the exact number of layers offloaded."
+}

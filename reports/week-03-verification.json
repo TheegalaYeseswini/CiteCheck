@@ -1,0 +1,114 @@
+{
+  "experiment": "Week 3 three-layer verification",
+  "layers": [
+    "citation ID integrity",
+    "LLM direct evidence support",
+    "answer release gate"
+  ],
+  "source": "Week 2 seeded 8-question QASPER dev sample",
+  "generator_and_verifier": "Qwen3-8B Q4_K_M via llama.cpp on local RTX 4060",
+  "claims": 8,
+  "valid_citation_rate": 1.0,
+  "supported_claim_rate": 0.75,
+  "released_answers": 6,
+  "results": [
+    {
+      "question_id": "6bfba3ddca5101ed15256fca75fcdc95a53cece7",
+      "claim": "The 18 propaganda techniques are used in news articles and can be judged intrinsically without external resources.",
+      "citations": [
+        "1910.09982_s2_p0"
+      ],
+      "citation_ids_exist": true,
+      "evidence_supported": false,
+      "evidence_reason": "invalid verifier response: verifier response needs a boolean supported field",
+      "answer_released": false,
+      "gate_reason": "at least one claim lacks direct support"
+    },
+    {
+      "question_id": "64af7f5c109ed10eda4fb1b70ecda21e6d5b96c8",
+      "claim": "For the purposes of this study, propaganda is defined as the expression of an opinion or an action by individuals or groups deliberately designed to influence the opinions or actions of others with reference to predetermined ends.",
+      "citations": [
+        "2003.11563_s1_p0"
+      ],
+      "citation_ids_exist": true,
+      "evidence_supported": true,
+      "evidence_reason": "The cited evidence directly defines propaganda as the claim states, using the definition from the World War II era.",
+      "answer_released": true,
+      "gate_reason": "all claims passed citation and evidence checks"
+    },
+    {
+      "question_id": "a0543b4afda15ea47c1e623c7f00d4aaca045be0",
+      "claim": "Named entities in SnapCaptions can be discontiguous.",
+      "citations": [
+        "1802.07862_s6_p0"
+      ],
+      "citation_ids_exist": true,
+      "evidence_supported": false,
+      "evidence_reason": "The cited evidence does not mention anything about discontiguous named entities.",
+      "answer_released": false,
+      "gate_reason": "at least one claim lacks direct support"
+    },
+    {
+      "question_id": "c0e341c4d2253eb42c8840381b082aae274eddad",
+      "claim": "The core component for KBQA is the relation detection model.",
+      "citations": [
+        "1704.06194_s0_p3"
+      ],
+      "citation_ids_exist": true,
+      "evidence_supported": true,
+      "evidence_reason": "The cited evidence directly states that the relation detection model plays a key role in the KBQA process, specifically in re-ranking entities and finding core relations, which aligns with the claim that it is the core component.",
+      "answer_released": true,
+      "gate_reason": "all claims passed citation and evidence checks"
+    },
+    {
+      "question_id": "7e38e0279a620d3df05ab9b5e2795044f18d4471",
+      "claim": "The cyberbullying topics addressed are personal attack, racism, and sexism.",
+      "citations": [
+        "1801.06482_s0_p2"
+      ],
+      "citation_ids_exist": true,
+      "evidence_supported": true,
+      "evidence_reason": "The cited evidence explicitly lists the three topics as personal attack, racism, and sexism.",
+      "answer_released": true,
+      "gate_reason": "all claims passed citation and evidence checks"
+    },
+    {
+      "question_id": "02428a8fec9788f6dc3a86b5d5f3aa679935678d",
+      "claim": "Robustness is defined as the ability of a model to handle prior knowledge with bias and be less sensitive to it.",
+      "citations": [
+        "1503.00841_s0_p2",
+        "1503.00841_s0_p3"
+      ],
+      "citation_ids_exist": true,
+      "evidence_supported": true,
+      "evidence_reason": "The evidence discusses how prior knowledge bias can mislead models and how introducing neutral features can make models more robust, aligning with the claim's definition of robustness.",
+      "answer_released": true,
+      "gate_reason": "all claims passed citation and evidence checks"
+    },
+    {
+      "question_id": "09c86ef78e567033b725fc56b85c5d2602c1a7c3",
+      "claim": "The ensemble method works by starting with the best performing model and then iteratively adding the next best performing model that hasn't been tried yet, keeping it if it improves validation performance.",
+      "citations": [
+        "1610.00956_s13_p9"
+      ],
+      "citation_ids_exist": true,
+      "evidence_supported": true,
+      "evidence_reason": "The evidence directly describes the process of starting with the best model, adding next best models iteratively, and keeping them if they improve validation performance, which matches the claim.",
+      "answer_released": true,
+      "gate_reason": "all claims passed citation and evidence checks"
+    },
+    {
+      "question_id": "7006c66a15477b917656f435d66f63760d33a304",
+      "claim": "The NUS outperformed the ABUS by 5.5 percentage points in average success rate when tested on the ABUS.",
+      "citations": [
+        "1805.06966_s11_p0"
+      ],
+      "citation_ids_exist": true,
+      "evidence_supported": true,
+      "evidence_reason": "The evidence states that NUS-trained policies achieved 94.0% SR on ABUS, while ABUS-trained policies achieved 99.5% SR on ABUS. The difference is 5.5 percentage points.",
+      "answer_released": true,
+      "gate_reason": "all claims passed citation and evidence checks"
+    }
+  ],
+  "notes": "The verifier is the same model as the generator, so it is a useful screening layer rather than independent proof. QASPER test was not loaded."
+}

@@ -1,0 +1,82 @@
+{
+  "experiment": "Week 4 faithfulness probe and answer gates",
+  "claims": 8,
+  "evidence_support_rate": 0.625,
+  "counterfactual_rejection_rate": 0.875,
+  "released_answers": 4,
+  "results": [
+    {
+      "question_id": "6bfba3ddca5101ed15256fca75fcdc95a53cece7",
+      "evidence_supported": true,
+      "support_reason": "The passage states that the 18 techniques can be judged intrinsically without external resources, directly supporting the claim.",
+      "unrelated_passage_supported": false,
+      "control_reason": "The passage mentions a corpus of news articles annotated with 18 propagandist techniques but does not explicitly state that these techniques are used in news articles or that they can be judged intrinsically without external resources.",
+      "answer_released": true,
+      "gate_reason": "citation, evidence support, and faithfulness probe passed"
+    },
+    {
+      "question_id": "64af7f5c109ed10eda4fb1b70ecda21e6d5b96c8",
+      "evidence_supported": true,
+      "support_reason": "The passage directly quotes the definition provided in the claim, which is from BIBREF2.",
+      "unrelated_passage_supported": false,
+      "control_reason": "The passage discusses the composition and labeling of a propaganda dataset but does not define propaganda as stated in the claim.",
+      "answer_released": true,
+      "gate_reason": "citation, evidence support, and faithfulness probe passed"
+    },
+    {
+      "question_id": "a0543b4afda15ea47c1e623c7f00d4aaca045be0",
+      "evidence_supported": false,
+      "support_reason": "The passage does not mention anything about named entities being discontiguous.",
+      "unrelated_passage_supported": false,
+      "control_reason": "The passage discusses challenges in named entity recognition (NER) from social media text, such as polysemous entities and noisy text with misspellings. However, it does not mention anything about discontiguous named entities or SnapCaptions. Therefore, the claim is not directly supported by the passage.",
+      "answer_released": false,
+      "gate_reason": "claim lacks evidence support"
+    },
+    {
+      "question_id": "c0e341c4d2253eb42c8840381b082aae274eddad",
+      "evidence_supported": true,
+      "support_reason": "The passage states that the relation detection model plays a key role in the KBQA process, specifically in re-ranking entity candidates and finding core relations, which aligns with the claim that it is the core component.",
+      "unrelated_passage_supported": true,
+      "control_reason": "The passage discusses the importance of relation detection models in the HR-BiLSTM model, which contributes to the good performance of the KBQA system, supporting the claim that the core component is the relation detection model.",
+      "answer_released": false,
+      "gate_reason": "faithfulness probe failed to distinguish unrelated evidence"
+    },
+    {
+      "question_id": "7e38e0279a620d3df05ab9b5e2795044f18d4471",
+      "evidence_supported": true,
+      "support_reason": "The passage explicitly lists personal attack, racism, and sexism as the three topics of cyberbullying addressed in the work.",
+      "unrelated_passage_supported": false,
+      "control_reason": "The passage mentions topics like race, religion, and gender but does not explicitly mention 'personal attack', 'racism', or 'sexism' as the cyberbullying topics.",
+      "answer_released": true,
+      "gate_reason": "citation, evidence support, and faithfulness probe passed"
+    },
+    {
+      "question_id": "02428a8fec9788f6dc3a86b5d5f3aa679935678d",
+      "evidence_supported": false,
+      "support_reason": "The passage discusses how prior knowledge bias can affect model performance and introduces methods to improve robustness, but it does not explicitly define robustness as the ability to handle prior knowledge with bias and be less sensitive to it.",
+      "unrelated_passage_supported": false,
+      "control_reason": "The passage does not mention anything about robustness being defined as the ability to handle prior knowledge with bias and be less sensitive to it.",
+      "answer_released": false,
+      "gate_reason": "claim lacks evidence support"
+    },
+    {
+      "question_id": "09c86ef78e567033b725fc56b85c5d2602c1a7c3",
+      "evidence_supported": true,
+      "support_reason": "The passage describes starting with the best model, iteratively adding the next best untried model, and keeping it if it improves validation performance, which matches the claim.",
+      "unrelated_passage_supported": false,
+      "control_reason": "The passage discusses the development and application of various models in text comprehension, including ensemble methods, but does not explicitly mention the specific process described in the claim about starting with the best model and iteratively adding the next best model based on validation performance.",
+      "answer_released": true,
+      "gate_reason": "citation, evidence support, and faithfulness probe passed"
+    },
+    {
+      "question_id": "7006c66a15477b917656f435d66f63760d33a304",
+      "evidence_supported": false,
+      "support_reason": "The passage states that the NUS achieved 96.6% when tested on the NUS and the ABUS achieved 99.5% when tested on the ABUS. The claim states that the NUS outperformed the ABUS by 5.5 percentage points, but the passage does not directly compare the NUS's performance on the ABUS to the ABUS's performance on the ABUS.",
+      "unrelated_passage_supported": false,
+      "control_reason": "The passage mentions that NUS outperforms ABUS on evaluation tasks but does not specify the exact 5.5 percentage points difference claimed in the statement.",
+      "answer_released": false,
+      "gate_reason": "claim lacks evidence support"
+    }
+  ],
+  "notes": "Same local Qwen model generates and judges; counterfactual uses an unrelated retrieved passage and is a screening probe, not independent proof."
+}

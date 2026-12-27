@@ -1,0 +1,254 @@
+{
+  "experiment": "Week 2: local Qwen generation with hybrid-retrieved QASPER evidence citations",
+  "generator": "Qwen/Qwen3-8B-GGUF Q4_K_M",
+  "runtime": "llama.cpp local server; CUDA GPU layers requested: 99",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_revision": "21761068410549f68530088eff9e528c8ef0d0b3",
+  "embedding_device": "cuda",
+  "split": "QASPER dev; seeded 50-paper sample",
+  "seed": 2027,
+  "questions": 8,
+  "retrieval": "BM25 + BGE reciprocal rank fusion top 5, within each question's paper",
+  "retrieval_gold_paragraph_recall": 0.2222222222222222,
+  "retrieval_question_hit_rate": 0.625,
+  "citation_precision_exact_paragraph": 0.6666666666666666,
+  "questions_with_at_least_one_gold_citation": 0.625,
+  "total_gold_paragraphs": 36,
+  "retrieved_gold_paragraphs": 8,
+  "total_citations": 9,
+  "gold_matching_citations": 6,
+  "results": [
+    {
+      "question_id": "6bfba3ddca5101ed15256fca75fcdc95a53cece7",
+      "paper_id": "1910.09982",
+      "question": "What are the 18 propaganda techniques?",
+      "gold_evidence_ids": [
+        "1910.09982_s10_p0",
+        "1910.09982_s11_p0",
+        "1910.09982_s12_p0",
+        "1910.09982_s13_p0",
+        "1910.09982_s14_p0",
+        "1910.09982_s15_p0",
+        "1910.09982_s16_p0",
+        "1910.09982_s17_p0",
+        "1910.09982_s18_p0",
+        "1910.09982_s19_p0",
+        "1910.09982_s20_p0",
+        "1910.09982_s2_p0",
+        "1910.09982_s3_p0",
+        "1910.09982_s4_p0",
+        "1910.09982_s5_p0",
+        "1910.09982_s6_p0",
+        "1910.09982_s7_p0",
+        "1910.09982_s8_p0",
+        "1910.09982_s9_p0"
+      ],
+      "retrieved_ids": [
+        "1910.09982_s2_p0",
+        "1910.09982_s0_p2",
+        "1910.09982_s35_p0",
+        "1910.09982_s0_p1",
+        "1910.09982_s1_p2"
+      ],
+      "retrieval_gold_hits": 1,
+      "answer": "The 18 propaganda techniques are used in news articles and can be judged intrinsically without external resources. [1910.09982_s2_p0]",
+      "abstained": false,
+      "reason": "",
+      "cited_ids": [
+        "1910.09982_s2_p0"
+      ],
+      "citation_hits": 1,
+      "generation_tokens_per_second": 38.36415253587049,
+      "generation_tokens": 113
+    },
+    {
+      "question_id": "64af7f5c109ed10eda4fb1b70ecda21e6d5b96c8",
+      "paper_id": "2003.11563",
+      "question": "How is \"propaganda\" defined for the purposes of this study?",
+      "gold_evidence_ids": [
+        "2003.11563_s15_p0",
+        "2003.11563_s15_p1",
+        "2003.11563_s1_p0",
+        "2003.11563_s1_p1"
+      ],
+      "retrieved_ids": [
+        "2003.11563_s1_p0",
+        "2003.11563_s6_p0",
+        "2003.11563_s2_p1",
+        "2003.11563_s8_p0",
+        "2003.11563_s15_p1"
+      ],
+      "retrieval_gold_hits": 2,
+      "answer": "For the purposes of this study, propaganda is defined as the expression of an opinion or an action by individuals or groups deliberately designed to influence the opinions or actions of others with reference to predetermined ends. [2003.11563_s1_p0]",
+      "abstained": false,
+      "reason": "",
+      "cited_ids": [
+        "2003.11563_s1_p0"
+      ],
+      "citation_hits": 1,
+      "generation_tokens_per_second": 34.34168518412671,
+      "generation_tokens": 147
+    },
+    {
+      "question_id": "a0543b4afda15ea47c1e623c7f00d4aaca045be0",
+      "paper_id": "1802.07862",
+      "question": "Can named entities in SnapCaptions be discontigious?",
+      "gold_evidence_ids": [
+        "1802.07862_s7_p0"
+      ],
+      "retrieved_ids": [
+        "1802.07862_s6_p0",
+        "1802.07862_s0_p1",
+        "1802.07862_s8_p7",
+        "1802.07862_s0_p2",
+        "1802.07862_s0_p0"
+      ],
+      "retrieval_gold_hits": 0,
+      "answer": "Named entities in SnapCaptions can be discontiguous. [1802.07862_s6_p0]",
+      "abstained": false,
+      "reason": "",
+      "cited_ids": [
+        "1802.07862_s6_p0"
+      ],
+      "citation_hits": 0,
+      "generation_tokens_per_second": 34.34041579524751,
+      "generation_tokens": 93
+    },
+    {
+      "question_id": "c0e341c4d2253eb42c8840381b082aae274eddad",
+      "paper_id": "1704.06194",
+      "question": "What is te core component for KBQA?",
+      "gold_evidence_ids": [
+        "1704.06194_s0_p0",
+        "1704.06194_s0_p4"
+      ],
+      "retrieved_ids": [
+        "1704.06194_s14_p2",
+        "1704.06194_s0_p3",
+        "1704.06194_s14_p0",
+        "1704.06194_s12_p2",
+        "1704.06194_s12_p1"
+      ],
+      "retrieval_gold_hits": 0,
+      "answer": "The core component for KBQA is the relation detection model. [1704.06194_s0_p3]",
+      "abstained": false,
+      "reason": "",
+      "cited_ids": [
+        "1704.06194_s0_p3"
+      ],
+      "citation_hits": 0,
+      "generation_tokens_per_second": 34.2791905937901,
+      "generation_tokens": 93
+    },
+    {
+      "question_id": "7e38e0279a620d3df05ab9b5e2795044f18d4471",
+      "paper_id": "1801.06482",
+      "question": "What cyberbulling topics did they address?",
+      "gold_evidence_ids": [
+        "1801.06482_s0_p2",
+        "1801.06482_s1_p0"
+      ],
+      "retrieved_ids": [
+        "1801.06482_s0_p2",
+        "1801.06482_s0_p1",
+        "1801.06482_s0_p0",
+        "1801.06482_s1_p0",
+        "1801.06482_s3_p0"
+      ],
+      "retrieval_gold_hits": 2,
+      "answer": "The cyberbullying topics addressed are personal attack, racism, and sexism. [1801.06482_s0_p2]",
+      "abstained": false,
+      "reason": "",
+      "cited_ids": [
+        "1801.06482_s0_p2"
+      ],
+      "citation_hits": 1,
+      "generation_tokens_per_second": 33.37238128967227,
+      "generation_tokens": 99
+    },
+    {
+      "question_id": "02428a8fec9788f6dc3a86b5d5f3aa679935678d",
+      "paper_id": "1503.00841",
+      "question": "How do they define robustness of a model?",
+      "gold_evidence_ids": [
+        "1503.00841_s0_p2",
+        "1503.00841_s0_p3",
+        "1503.00841_s4_p0",
+        "1503.00841_s7_p1",
+        "1503.00841_s9_p0",
+        "1503.00841_s9_p2"
+      ],
+      "retrieved_ids": [
+        "1503.00841_s12_p3",
+        "1503.00841_s13_p0",
+        "1503.00841_s1_p0",
+        "1503.00841_s0_p2",
+        "1503.00841_s0_p3"
+      ],
+      "retrieval_gold_hits": 2,
+      "answer": "Robustness is defined as the ability of a model to handle prior knowledge with bias and be less sensitive to it. [1503.00841_s0_p2] [1503.00841_s0_p3]",
+      "abstained": false,
+      "reason": "",
+      "cited_ids": [
+        "1503.00841_s0_p2",
+        "1503.00841_s0_p3"
+      ],
+      "citation_hits": 2,
+      "generation_tokens_per_second": 33.94027534397074,
+      "generation_tokens": 147
+    },
+    {
+      "question_id": "09c86ef78e567033b725fc56b85c5d2602c1a7c3",
+      "paper_id": "1610.00956",
+      "question": "How does their ensemble method work?",
+      "gold_evidence_ids": [
+        "1610.00956_s13_p8"
+      ],
+      "retrieved_ids": [
+        "1610.00956_s4_p0",
+        "1610.00956_s13_p9",
+        "1610.00956_s9_p1",
+        "1610.00956_s12_p1",
+        "1610.00956_s8_p8"
+      ],
+      "retrieval_gold_hits": 0,
+      "answer": "The ensemble method works by starting with the best performing model and then iteratively adding the next best performing model that hasn't been tried yet, keeping it if it improves validation performance. [1610.00956_s13_p9]",
+      "abstained": false,
+      "reason": "",
+      "cited_ids": [
+        "1610.00956_s13_p9"
+      ],
+      "citation_hits": 0,
+      "generation_tokens_per_second": 34.355431617932766,
+      "generation_tokens": 143
+    },
+    {
+      "question_id": "7006c66a15477b917656f435d66f63760d33a304",
+      "paper_id": "1805.06966",
+      "question": "by how much did nus outperform abus?",
+      "gold_evidence_ids": [
+        "1805.06966_s11_p0"
+      ],
+      "retrieved_ids": [
+        "1805.06966_s11_p0",
+        "1805.06966_s0_p3",
+        "1805.06966_s8_p0",
+        "1805.06966_s0_p4",
+        "1805.06966_s12_p0"
+      ],
+      "retrieval_gold_hits": 1,
+      "answer": "The NUS outperformed the ABUS by 5.5 percentage points in average success rate when tested on the ABUS. [1805.06966_s11_p0]",
+      "abstained": false,
+      "reason": "",
+      "cited_ids": [
+        "1805.06966_s11_p0"
+      ],
+      "citation_hits": 1,
+      "generation_tokens_per_second": 34.0411951650865,
+      "generation_tokens": 65
+    }
+  ],
+  "notes": "Citation precision uses exact QASPER paragraph IDs. QASPER annotations can point to tables/headings or use partial evidence text, so exact-match scores are conservative. Validation only; QASPER test was not loaded.",
+  "elapsed_seconds_including_qwen_server_start_and_generation": 44.4
+}
