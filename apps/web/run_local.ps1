@@ -3,6 +3,7 @@ $root = "D:\CiteCheck"
 Set-Location $root
 $env:LLAMA_BASE_URL = "http://127.0.0.1:18080"
 $env:BGE_MODEL_PATH = Join-Path $root "data\cache\huggingface\hub\models--BAAI--bge-small-en-v1.5\snapshots\21761068410549f68530088eff9e528c8ef0d0b3"
+$env:CITECHECK_USE_EMBEDDINGS = "true"
 $server = Join-Path $root "tools\llama-cpp\bin\llama-server.exe"
 $model = Join-Path $root "data\models\Qwen3-8B-Q4_K_M.gguf"
 $log = Join-Path $root "data\cache\web-llama-server.log"

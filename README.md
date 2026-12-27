@@ -14,7 +14,7 @@ This project studies how retrieval and evidence checks affect the reliability of
 4. Reject citations that were not present in the retrieved context.
 5. Ask the model to check whether each cited passage supports its claim; show the evidence passages with the answer.
 
-The browser app is in `apps/web/`. Its local launcher uses the RTX 4060 and the Qwen GGUF model. A Render blueprint is included for future hosting; public inference still requires a reachable model service.
+The browser app is in `apps/web/`. Its local launcher uses the RTX 4060, BGE embeddings, and the Qwen GGUF model. The Render free service uses BM25 passage ranking to keep memory use within the free instance limit; Qwen inference still runs on your PC through the protected tunnel.
 
 ## Evaluation snapshot
 

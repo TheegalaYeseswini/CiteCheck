@@ -10,7 +10,8 @@ $keyPath = Join-Path $cache "render-llama-api-key.txt"
 if (-not (Test-Path -LiteralPath $keyPath)) { $bytes=New-Object byte[] 32; $rng=[Security.Cryptography.RandomNumberGenerator]::Create(); $rng.GetBytes($bytes); $rng.Dispose(); [System.IO.File]::WriteAllText($keyPath, [BitConverter]::ToString($bytes).Replace("-","").ToLowerInvariant()) }
 $key = (Get-Content -LiteralPath $keyPath -Raw).Trim()
 $llamaLog = Join-Path $cache "render-llama-server.log"
-$tunnelLog = Join-Path $cache "render-cloudflared.log"`n$tunnelErrLog = Join-Path $cache "render-cloudflared-error.log"
+$tunnelLog = Join-Path $cache "render-cloudflared.log"
+$tunnelErrLog = Join-Path $cache "render-cloudflared-error.log"
 $serverProc = Start-Process -FilePath $server -ArgumentList @("-m",$model,"-ngl","99","-c","8192","--host","127.0.0.1","--port","18080","--api-key",$key,"--no-webui") -RedirectStandardOutput $llamaLog -WindowStyle Hidden -PassThru
 $tunnelProc = $null
 try {
